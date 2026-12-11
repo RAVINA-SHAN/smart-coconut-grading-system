@@ -9,8 +9,8 @@
   const WC = ['Heavy', 'Medium', 'Light'];
 
   const STORAGE_KEY_SESSION = 'scgs_active_session_v2';
-  const STORAGE_KEY_SELLER_PREFIX = 'scgs_seller_batches_v2_';
-  const STORAGE_KEY_BUYER = 'scgs_buyer_lots_v2';
+  const STORAGE_KEY_SELLER_PREFIX = 'scgs_seller_batches_v3_';
+  const STORAGE_KEY_BUYER = 'scgs_buyer_lots_v3';
 
   // =========================================================================
   // Application State (Privacy-safe: never stores raw 12-digit Aadhaar)
@@ -61,12 +61,13 @@
     });
   }
 
-  // Preserved deterministic sample records for immediate realistic demonstration
+  // Minimal deterministic sample records (1 per grade: A, B, C, Review)
   function buildSampleRecords(startId = 1) {
     const samples = [
-      [108, 635], [103, 585], [96, 565], [94, 510],
-      [88, 475], [101, 495], [84, 415], [92, 430],
-      [108, 380], [83, 595], [106, 610], [95, 505]
+      [106, 610], // Grade A
+      [94, 505],  // Grade B
+      [85, 415],  // Grade C
+      [108, 380]  // Review
     ];
     return samples.map(([d, w], idx) => {
       const ev = evaluateCoconut(d, w, DEFAULT_CUTOFFS);
@@ -91,41 +92,22 @@
       village: 'Pollachi, Coimbatore',
       variety: 'Tall Variety (Mature Green)',
       updatedAt: nowFormatted(),
-      nextNutId: num === 1 ? 13 : 1,
+      nextNutId: num === 1 ? 5 : 1,
       records: num === 1 ? buildSampleRecords(1) : []
     };
   }
 
   function createDefaultBuyerLots() {
     const lot1Records = buildSampleRecords(1);
-    const lot2Records = [
-      [105, 620], [102, 575], [93, 520], [97, 485], [86, 410], [109, 390]
-    ].map(([d, w], idx) => {
-      const ev = evaluateCoconut(d, w, DEFAULT_CUTOFFS);
-      return {
-        id: idx + 1, d, wd: Math.round(d * 0.92), w,
-        s: ev.sizeClassIdx, wc: ev.weightClassIdx, g: ev.gradeIdx,
-        why: ev.reason, ts: nowFormatted()
-      };
-    });
     return [
       {
         id: 'LOT-CBE-104',
-        collectionPoint: 'Pollachi FPO Collection Point #4',
+        collectionPoint: 'Pollachi Collection Point',
         variety: 'Tall Variety (Mature Green)',
         updatedAt: nowFormatted(),
         verified: false,
         nextNutId: lot1Records.length + 1,
         records: lot1Records
-      },
-      {
-        id: 'LOT-TPR-108',
-        collectionPoint: 'Kangeyam Cooperative Yard #2',
-        variety: 'West Coast Tall',
-        updatedAt: nowFormatted(),
-        verified: true,
-        nextNutId: lot2Records.length + 1,
-        records: lot2Records
       }
     ];
   }
@@ -510,17 +492,16 @@
       $('sdSlipTime').textContent = batch ? batch.updatedAt : '–';
       $('sdSlipStatus').textContent = summary.totalN ? `${summary.totalN} nuts recorded` : 'Empty batch';
 
-      // 3. Recent Coconut Records
-      const recent = (batch ? batch.records : []).slice(-6).reverse();
+      // 3. Recent Coconut Records (minimal latest 4)
+      const recent = (batch ? batch.records : []).slice(-4).reverse();
       $('sdRecentBody').innerHTML = recent.length
         ? recent.map((r) => `<tr>
             <td>#${r.id}</td>
             <td class="n">${(r.d / 10).toFixed(1)}</td>
             <td class="n">${r.w}</td>
             <td><span class="pill g${r.g}">${GR[r.g]}</span></td>
-            <td>${r.why}</td>
           </tr>`).join('')
-        : '<tr><td colspan="5" class="mut-sm">No coconuts graded in this batch yet. Start simulation to grade nuts.</td></tr>';
+        : '<tr><td colspan="4" class="mut-sm">No coconuts graded yet.</td></tr>';
     } else {
       $('dashRoleTag').textContent = 'BUYER DASHBOARD';
       $('dashHeading').textContent = `Buyer Inspection: ${session.name}`;
@@ -549,18 +530,16 @@
         $('bdLot' + letter + 'Avg').textContent = b.n ? `${Math.round(b.g / b.n)} g` : '–';
       });
 
-      const recent = (batch ? batch.records : []).slice(-8).reverse();
+      const recent = (batch ? batch.records : []).slice(-4).reverse();
       $('bdRecentBody').innerHTML = recent.length
         ? recent.map((r) => `<tr>
             <td>#${r.id}</td>
             <td class="n">${(r.d / 10).toFixed(1)}</td>
-            <td>${SC[r.s]}</td>
             <td class="n">${r.w}</td>
-            <td>${WC[r.wc]}</td>
             <td><span class="pill g${r.g}">${GR[r.g]}</span></td>
-            <td>${r.g === 3 ? 'Held for manual check' : 'Passed RPi5 rule'}</td>
+            <td>${r.g === 3 ? 'Manual review' : 'Verified'}</td>
           </tr>`).join('')
-        : '<tr><td colspan="7" class="mut-sm">No coconuts in this lot yet. Start simulation to inspect grading.</td></tr>';
+        : '<tr><td colspan="5" class="mut-sm">No coconuts in this lot yet.</td></tr>';
     }
   }
 
