@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Smart Coconut Grading System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Persistent Top Navigation Shell -->
+  <header class="topbar no-print" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path d="M9 6c.5-2 2.5-3 3-3s2.5 1 3 3"></path>
+            <circle cx="10" cy="11" r="1" fill="currentColor"></circle>
+            <circle cx="14" cy="11" r="1" fill="currentColor"></circle>
+            <circle cx="12" cy="14" r="1" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">SMART COCONUT GRADING SYSTEM</div>
+          <div class="brand-sub">Raspberry Pi 5 Automated Weighing &amp; Vision Grading</div>
+        </div>
+      </div>
+
+      <div class="nav-user-bar" id="navUserBar" hidden>
+        <div class="user-chip">
+          <span class="user-chip-name" id="navUserName">–</span>
+          <span class="role-badge" id="navRoleBadge">Guest</span>
+          <span class="aadhaar-badge" id="navAadhaarBadge" title="Masked Aadhaar"></span>
+        </div>
+        <div class="batch-chip" id="navBatchWrap">
+          <label for="navBatchSelect" class="sr-only">Active Batch</label>
+          <select id="navBatchSelect" class="batch-select" aria-label="Select active batch"></select>
+          <button type="button" id="btnNewBatch" class="btn-ghost-sm" title="Create new batch">+ Batch</button>
+        </div>
+        <div class="nav-actions">
+          <button type="button" id="btnNavBack" class="btn-outline-light">Back</button>
+          <button type="button" id="btnNavHome" class="btn-outline-light">Home</button>
+          <button type="button" id="btnSwitchRole" class="btn-outline-light">Switch Role</button>
+          <button type="button" id="btnLogout" class="btn-orange-sm">Logout</button>
+        </div>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="app-shell">
+    <!-- =========================================================
+         PAGE 1: FARMER REGISTRATION
+         ========================================================= -->
+    <section id="page-register" class="page active" aria-labelledby="regHeading">
+      <div class="hero-banner">
+        <div class="hero-badge">Agri-Tech Collection Point Solution</div>
+        <h1 id="regHeading" class="hero-title">SMART COCONUT GRADING SYSTEM</h1>
+        <p class="hero-subtitle">Automated Coconut Grading and Weight Measurement for Transparent Farmer Transactions.</p>
+      </div>
+
+      <div class="reg-grid">
+        <div class="card reg-card">
+          <div class="card-header-row">
+            <h2>Farmer &amp; User Registration</h2>
+            <span class="pill-emerald">Page 1 of 5</span>
+          </div>
+          <p class="card-intro">Enter your basic details to start a secure grading or quality-verification session.</p>
+          <div class="privacy-note" id="regResumeBanner" hidden style="margin-bottom:14px;justify-content:space-between;align-items:center;">
+            <span>Active session: <strong id="regResumeName">–</strong></span>
+            <button type="button" class="btn-emerald" id="btnResumeToRole" style="padding:6px 12px;font-size:13px;">Continue to Page 2 →</button>
+          </div>
+
+          <form id="registerForm" novalidate autocomplete="off">
+            <div class="form-group">
+              <label for="regName">Farmer Name <span class="req">*</span></label>
+              <input type="text" id="regName" name="farmerName" placeholder="e.g., Muruganandam S" required maxlength="80">
+              <div class="field-error" id="errName" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="regMobile">Mobile Number <span class="req">*</span></label>
+              <div class="input-prefix-wrap">
+                <span class="input-prefix">+91</span>
+                <input type="tel" id="regMobile" name="mobile" inputmode="numeric" placeholder="10-digit Indian mobile number" maxlength="10" required>
+              </div>
+              <div class="field-error" id="errMobile" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="regAadhaar">Aadhaar Number <span class="req">*</span></label>
+              <input type="password" id="regAadhaar" name="aadhaar" inputmode="numeric" placeholder="Enter 12-digit Aadhaar number" maxlength="14" required autocomplete="off">
+              <div class="privacy-note">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Privacy protected: only the last 4 digits are masked (<code>XXXX-XXXX-1234</code>) for display. The full 12-digit number is never stored or exposed.</span>
+              </div>
+              <div class="field-error" id="errAadhaar" role="alert"></div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary btn-lg btn-block" id="btnContinueReg">CONTINUE</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card reg-info-card">
+          <h2>Why Automated Coconut Grading?</h2>
+          <p class="card-intro">Built for farmer groups and village collection points using a Raspberry Pi 5 controller, optical size camera, and HX711 load cell.</p>
+          <ul class="feature-list">
+            <li>
+              <span class="dot-emerald"></span>
+              <div><strong>Individual Nut Weighing:</strong> Every coconut is weighed accurately on the weigh belt via load cell + HX711.</div>
+            </li>
+            <li>
+              <span class="dot-emerald"></span>
+              <div><strong>Size + Weight Verification:</strong> Camera dimensions verify weight grades and divert mismatched nuts to the Review bin.</div>
+            </li>
+            <li>
+              <span class="dot-orange"></span>
+              <div><strong>Transparent Farmer's Slip:</strong> Instant grade-wise nut count, total kg, average weight, PDF &amp; CSV reports.</div>
+            </li>
+            <li>
+              <span class="dot-orange"></span>
+              <div><strong>Role Separation:</strong> Dedicated Seller and Buyer workspaces keep personal farmer records private.</div>
+            </li>
+          </ul>
+          <div class="pipeline-mini">
+            <span>DETECT</span> → <span>MEASURE</span> → <span>DECIDE</span> → <span>SORT</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: BUYER AND SELLER SELECTION
+         ========================================================= -->
+    <section id="page-role" class="page" aria-labelledby="roleHeading" hidden>
+      <div class="page-head-row">
+        <div>
+          <div class="hero-badge">Page 2 of 5 · Registered User: <strong id="roleUserName">–</strong></div>
+          <h1 id="roleHeading" class="page-title-light">SELECT YOUR ROLE</h1>
+          <p class="page-sub-light">Choose how you want to access the Smart Coconut Grading System.</p>
+        </div>
+        <button type="button" class="btn-outline-light" id="btnBackToReg">← Back to Registration</button>
+      </div>
+
+      <div class="role-grid">
+        <!-- CARD 1: SELLER -->
+        <article class="card role-card" id="cardSeller" tabindex="0" role="button" aria-label="Continue as Seller">
+          <div class="role-icon-box role-icon-seller" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 10c-5 0-12 3-12 10 0 8 5 18 12 18s12-10 12-18c0-7-7-10-12-10z"></path>
+              <path d="M18 10c1-4 4-6 6-6s5 2 6 6"></path>
+              <circle cx="20" cy="20" r="1.5" fill="currentColor"></circle>
+              <circle cx="28" cy="20" r="1.5" fill="currentColor"></circle>
+              <circle cx="24" cy="26" r="1.5" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <h2>SELLER</h2>
+          <p class="role-desc">For farmers who want to grade their coconuts, measure individual nut weight, calculate grade-wise quantities and generate transparent sales records.</p>
+          <ul class="role-bullets">
+            <li>Grade batches &amp; run live conveyor simulation</li>
+            <li>Track Grade A, B, C &amp; Review bin totals</li>
+            <li>Download official Farmer's Grading Slip (PDF / CSV)</li>
+          </ul>
+          <button type="button" class="btn-primary btn-lg role-cta" id="btnSelectSeller">CONTINUE AS SELLER</button>
+        </article>
+
+        <!-- CARD 2: BUYER -->
+        <article class="card role-card" id="cardBuyer" tabindex="0" role="button" aria-label="Continue as Buyer">
+          <div class="role-icon-box role-icon-buyer" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="19" cy="39" r="3"></circle>
+              <circle cx="35" cy="39" r="3"></circle>
+              <path d="M7 9h6l5 21h20l4-14H15"></path>
+            </svg>
+          </div>
+          <h2>BUYER</h2>
+          <p class="role-desc">For buyers who want to check coconut quality, verify grade-wise weight and quantities, and make transparent purchasing decisions.</p>
+          <ul class="role-bullets">
+            <li>Inspect available Grade A, B, C &amp; Review lots</li>
+            <li>Verify size &amp; weight compliance against grading rules</li>
+            <li>Audit Raspberry Pi 5 grading records before purchase</li>
+          </ul>
+          <button type="button" class="btn-orange btn-lg role-cta" id="btnSelectBuyer">CONTINUE AS BUYER</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: ROLE-BASED DASHBOARD
+         ========================================================= -->
+    <section id="page-dashboard" class="page" aria-labelledby="dashHeading" hidden>
+      <div class="page-head-row">
+        <div>
+          <div class="hero-badge" id="dashRoleTag">SELLER DASHBOARD</div>
+          <h1 id="dashHeading" class="page-title-light">Dashboard Overview</h1>
+          <p class="page-sub-light" id="dashSub">Automated coconut grading telemetry, batch counts, and hardware workflow.</p>
+        </div>
+        <div class="head-cta-group">
+          <button type="button" class="btn-outline-light" id="btnDashToRole">← Change Role</button>
+          <button type="button" class="btn-orange" id="btnDashStartSim">Start Grading Simulation →</button>
+        </div>
+      </div>
+
+      <!-- 4 TECHNICAL STAGES (Shared across both Seller and Buyer Dashboards) -->
+      <section class="card stages-panel" aria-label="Physical coconut grading technology">
+        <div class="card-header-row">
+          <h2>Physical Coconut Grading Technology: 4 Core Stages</h2>
+          <span class="pill-forest">Raspberry Pi 5 Controlled</span>
+        </div>
+        <div class="stages-grid">
+          <article class="stage-card">
+            <div class="stage-head">
+              <span class="stage-icon" aria-hidden="true">
+                <!-- Sensor Icon -->
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                  <circle cx="12" cy="19" r="1.5" fill="currentColor"></circle>
+                  <path d="M2 8.82a15 15 0 0 1 20 0"></path>
+                </svg>
+              </span>
+              <span class="stage-step">STAGE 01</span>
+            </div>
+            <h3>DETECT</h3>
+            <p class="stage-lead">IR sensor spots each coconut on the feed belt.</p>
+            <p class="stage-explain">The IR sensor detects the presence of each coconut and identifies when it enters the conveyor system.</p>
+          </article>
+
+          <article class="stage-card">
+            <div class="stage-head">
+              <span class="stage-icon" aria-hidden="true">
+                <!-- Camera & Weighing Scale Icon -->
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              </span>
+              <span class="stage-step">STAGE 02</span>
+            </div>
+            <h3>MEASURE</h3>
+            <p class="stage-lead">Camera reads size; load cell reads weight.</p>
+            <p class="stage-explain">The camera captures the coconut's size information, while the load cell measures its weight through the HX711 amplifier module.</p>
+          </article>
+
+          <article class="stage-card">
+            <div class="stage-head">
+              <span class="stage-icon" aria-hidden="true">
+                <!-- Raspberry Pi / Processor Icon -->
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                </svg>
+              </span>
+              <span class="stage-step">STAGE 03</span>
+            </div>
+            <h3>DECIDE</h3>
+            <p class="stage-lead">Raspberry Pi assigns Grade A, B, C or Review.</p>
+            <p class="stage-explain">The Raspberry Pi processes the measured size and weight, applies the predefined grading rules and assigns the coconut to Grade A, Grade B, Grade C or Review.</p>
+          </article>
+
+          <article class="stage-card">
+            <div class="stage-head">
+              <span class="stage-icon" aria-hidden="true">
+                <!-- Conveyor / Mechanical Gate Icon -->
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="13" width="20" height="6" rx="3"></rect>
+                  <circle cx="6" cy="16" r="1" fill="currentColor"></circle>
+                  <circle cx="12" cy="16" r="1" fill="currentColor"></circle>
+                  <circle cx="18" cy="16" r="1" fill="currentColor"></circle>
+                  <path d="M12 3v7M9 7l3 3 3-3"></path>
+                </svg>
+              </span>
+              <span class="stage-step">STAGE 04</span>
+            </div>
+            <h3>SORT</h3>
+            <p class="stage-lead">Push gates divert it to the right bin; encoder tracks position.</p>
+            <p class="stage-explain">The conveyor encoder tracks the coconut's position. Based on the assigned grade, the Raspberry Pi activates the corresponding push gate to divert the coconut into the correct collection bin.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SELLER DASHBOARD VIEW -->
+      <div id="sellerDashboardView" hidden>
+        <div class="card profile-banner">
+          <div class="profile-grid">
+            <div><span class="lbl">Registered Farmer</span><strong id="sdFarmerName">–</strong></div>
+            <div><span class="lbl">Masked Aadhaar</span><strong id="sdAadhaar">–</strong></div>
+            <div><span class="lbl">Mobile (Verified)</span><strong id="sdMobile">–</strong></div>
+            <div><span class="lbl">Active Batch</span><strong id="sdBatch">–</strong></div>
+            <div><span class="lbl">Village / Collection Point</span><strong id="sdVillage">–</strong></div>
+          </div>
+        </div>
+
+        <!-- Seller KPI Metrics -->
+        <div class="kpi-grid">
+          <div class="card kpi-card"><span class="kpi-label">Total Coconuts Processed</span><strong class="kpi-val" id="sdTotalNuts">0</strong></div>
+          <div class="card kpi-card kpi-a"><span class="kpi-label">Grade A Count</span><strong class="kpi-val" id="sdCountA">0</strong></div>
+          <div class="card kpi-card kpi-b"><span class="kpi-label">Grade B Count</span><strong class="kpi-val" id="sdCountB">0</strong></div>
+          <div class="card kpi-card kpi-c"><span class="kpi-label">Grade C Count</span><strong class="kpi-val" id="sdCountC">0</strong></div>
+          <div class="card kpi-card kpi-r"><span class="kpi-label">Review Count</span><strong class="kpi-val" id="sdCountR">0</strong></div>
+          <div class="card kpi-card"><span class="kpi-label">Total Measured Weight</span><strong class="kpi-val" id="sdTotalKg">0.0 kg</strong></div>
+          <div class="card kpi-card"><span class="kpi-label">Average Weight / Nut</span><strong class="kpi-val" id="sdAvgG">0 g</strong></div>
+        </div>
+
+        <div class="dash-two-col">
+          <!-- 1. My Grading Results -->
+          <section class="card">
+            <div class="card-header-row">
+              <h2>1. My Grading Results</h2>
+              <button type="button" class="btn-secondary-sm" id="btnSellerGoResults">Full Report →</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Grade</th><th class="n">Nuts</th><th class="n">Weight (kg)</th><th class="n">Average (g)</th><th class="n">Share</th></tr></thead>
+                <tbody id="sdResultsBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 2. Farmer's Slip Preview -->
+          <section class="card">
+            <div class="card-header-row">
+              <h2>2. Farmer's Slip</h2>
+              <span class="pill-emerald" id="sdSlipStatus">Ready</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span>Farmer Name</span><b id="sdSlipFarmer">–</b></div>
+              <div class="kv"><span>Batch Number</span><b id="sdSlipBatch">–</b></div>
+              <div class="kv"><span>Coconut Type</span><b id="sdSlipType">–</b></div>
+              <div class="kv"><span>Last Updated</span><b id="sdSlipTime">–</b></div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-primary" id="btnSellerViewSlip">View &amp; Download Slip</button>
+              <button type="button" class="btn-secondary" id="btnSellerDownloadPdf">Download PDF</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="dash-two-col">
+          <!-- 3. Recent Coconut Records -->
+          <section class="card">
+            <div class="card-header-row">
+              <h2>3. Recent Coconut Records</h2>
+              <span class="mut-sm">Latest graded nuts in active batch</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Nut ID</th><th class="n">Size (cm)</th><th class="n">Weight (g)</th><th>Grade</th><th>Decision Note</th></tr></thead>
+                <tbody id="sdRecentBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 4. Start Grading Simulation -->
+          <section class="card cta-panel">
+            <h2>4. Start Grading Simulation</h2>
+            <p>Launch the interactive conveyor line to test coconut sizes and weights, watch Raspberry Pi 5 push-gate sorting, and update your Farmer's Slip automatically.</p>
+            <div class="btn-row">
+              <button type="button" class="btn-orange btn-lg" id="btnSellerLaunchSim">Start Grading Simulation</button>
+              <button type="button" class="btn-secondary" id="btnSellerOpenReport">View Problem &amp; Impact</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- BUYER DASHBOARD VIEW -->
+      <div id="buyerDashboardView" hidden>
+        <div class="card profile-banner">
+          <div class="profile-grid">
+            <div><span class="lbl">Registered Buyer</span><strong id="bdBuyerName">–</strong></div>
+            <div><span class="lbl">Access Scope</span><strong>Anonymized Verified Collection Lots</strong></div>
+            <div><span class="lbl">Inspecting Lot</span><strong id="bdLotId">–</strong></div>
+            <div><span class="lbl">Collection Point</span><strong id="bdCollectionPoint">–</strong></div>
+            <div><span class="lbl">Verification Status</span><strong id="bdVerifyBadge" class="text-emerald">Pending Inspection</strong></div>
+          </div>
+          <p class="privacy-inline">Privacy separation active: Seller personal details (full name, Aadhaar, personal mobile) are isolated and never exposed in Buyer mode.</p>
+        </div>
+
+        <!-- Buyer KPI Metrics -->
+        <div class="kpi-grid">
+          <div class="card kpi-card"><span class="kpi-label">Total Coconuts Graded</span><strong class="kpi-val" id="bdTotalNuts">0</strong></div>
+          <div class="card kpi-card kpi-a"><span class="kpi-label">Grade A (Qty / kg)</span><strong class="kpi-val" id="bdSummaryA">0 / 0.0 kg</strong></div>
+          <div class="card kpi-card kpi-b"><span class="kpi-label">Grade B (Qty / kg)</span><strong class="kpi-val" id="bdSummaryB">0 / 0.0 kg</strong></div>
+          <div class="card kpi-card kpi-c"><span class="kpi-label">Grade C (Qty / kg)</span><strong class="kpi-val" id="bdSummaryC">0 / 0.0 kg</strong></div>
+          <div class="card kpi-card kpi-r"><span class="kpi-label">Review Held</span><strong class="kpi-val" id="bdSummaryR">0 / 0.0 kg</strong></div>
+          <div class="card kpi-card"><span class="kpi-label">Average Weight / Nut</span><strong class="kpi-val" id="bdAvgG">0 g</strong></div>
+        </div>
+
+        <!-- Sections 1-4: Available Grade A, B, C and Review Coconuts -->
+        <div class="buyer-lots-grid">
+          <section class="card lot-card lot-a">
+            <div class="card-header-row">
+              <h2>1. Available Grade A Coconuts</h2>
+              <span class="pill g0">Grade A</span>
+            </div>
+            <p class="lot-rule">550 g and above · Large or Medium</p>
+            <div class="kv"><span>Quantity</span><b id="bdLotAQty">0 nuts</b></div>
+            <div class="kv"><span>Total Weight</span><b id="bdLotAKg">0.0 kg</b></div>
+            <div class="kv"><span>Average Weight</span><b id="bdLotAAvg">–</b></div>
+          </section>
+
+          <section class="card lot-card lot-b">
+            <div class="card-header-row">
+              <h2>2. Available Grade B Coconuts</h2>
+              <span class="pill g1">Grade B</span>
+            </div>
+            <p class="lot-rule">450–549 g · Any size</p>
+            <div class="kv"><span>Quantity</span><b id="bdLotBQty">0 nuts</b></div>
+            <div class="kv"><span>Total Weight</span><b id="bdLotBKg">0.0 kg</b></div>
+            <div class="kv"><span>Average Weight</span><b id="bdLotBAvg">–</b></div>
+          </section>
+
+          <section class="card lot-card lot-c">
+            <div class="card-header-row">
+              <h2>3. Available Grade C Coconuts</h2>
+              <span class="pill g2">Grade C</span>
+            </div>
+            <p class="lot-rule">Below 450 g · Medium or Small</p>
+            <div class="kv"><span>Quantity</span><b id="bdLotCQty">0 nuts</b></div>
+            <div class="kv"><span>Total Weight</span><b id="bdLotCKg">0.0 kg</b></div>
+            <div class="kv"><span>Average Weight</span><b id="bdLotCAvg">–</b></div>
+          </section>
+
+          <section class="card lot-card lot-r">
+            <div class="card-header-row">
+              <h2>4. Review Coconuts</h2>
+              <span class="pill g3">Review</span>
+            </div>
+            <p class="lot-rule">Size and weight mismatch (2-step gap)</p>
+            <div class="kv"><span>Quantity</span><b id="bdLotRQty">0 nuts</b></div>
+            <div class="kv"><span>Total Weight</span><b id="bdLotRKg">0.0 kg</b></div>
+            <div class="kv"><span>Average Weight</span><b id="bdLotRAvg">–</b></div>
+          </section>
+        </div>
+
+        <div class="dash-two-col">
+          <!-- 5. Grading Verification -->
+          <section class="card">
+            <div class="card-header-row">
+              <h2>5. Grading Verification</h2>
+              <span class="pill-emerald">Rule Audit</span>
+            </div>
+            <p class="card-intro">Verify any sample nut's measurements against the Raspberry Pi 5 grading rules and approve the lot inspection record.</p>
+            <div class="verify-inline-form">
+              <label>Size (cm) <input type="number" id="verifySizeInput" min="6" max="15" step="0.1" value="10.4"></label>
+              <label>Weight (g) <input type="number" id="verifyWeightInput" min="200" max="900" step="5" value="580"></label>
+              <button type="button" class="btn-primary" id="btnVerifyRule">Verify Rule</button>
+            </div>
+            <div class="verify-result" id="verifyRuleResult">Enter size &amp; weight to verify exact grade assignment.</div>
+            <div class="btn-row" style="margin-top:12px;">
+              <button type="button" class="btn-emerald" id="btnApproveLot">Mark Lot Measurements Verified</button>
+              <button type="button" class="btn-secondary" id="btnBuyerToResults">View Lot Report &amp; Slip</button>
+            </div>
+          </section>
+
+          <!-- 6. Start Grading Simulation -->
+          <section class="card cta-panel">
+            <h2>6. Start Grading Simulation</h2>
+            <p>Inspect the automated grading line in real time, submit custom coconut measurements, and verify how Raspberry Pi 5 classifies and routes every nut.</p>
+            <div class="btn-row">
+              <button type="button" class="btn-orange btn-lg" id="btnBuyerLaunchSim">Start Grading Simulation</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Recent Grading Records (Anonymized for Buyer) -->
+        <section class="card">
+          <div class="card-header-row">
+            <h2>Recent Grading Records (Anonymized Lot Log)</h2>
+            <span class="mut-sm">Individual camera &amp; load-cell measurements</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nut ID</th><th class="n">Size (cm)</th><th>Size Class</th><th class="n">Weight (g)</th><th>Weight Class</th><th>Assigned Grade</th><th>Verification</th></tr></thead>
+              <tbody id="bdRecentBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 4: COCONUT GRADING PROCESS & SIMULATION
+         ========================================================= -->
+    <section id="page-simulation" class="page" aria-labelledby="simHeading" hidden>
+      <div class="page-head-row">
+        <div>
+          <div class="hero-badge">Page 4 of 5 · Raspberry Pi 5 Automated Line</div>
+          <h1 id="simHeading" class="page-title-light">Coconut Grading Process &amp; Live Simulation</h1>
+          <p class="page-sub-light">Nuts drop from the hopper, the IR sensor detects entry, a camera measures size, the weigh belt + HX711 load cell weighs each nut, and Raspberry Pi 5 drives push gates to bins A, B, C or Review.</p>
+        </div>
+        <div class="head-cta-group">
+          <button type="button" class="btn-outline-light" id="btnSimToDash">← Dashboard</button>
+          <button type="button" class="btn-orange" id="btnSimToResults">Grading Results &amp; Slip →</button>
+        </div>
+      </div>
+
+      <!-- LIVE SIMULATION WORKSPACE -->
+      <div class="sim-main-grid">
+        <div class="sim-left">
+          <div class="card sim-canvas-card">
+            <div class="bar">
+              <button type="button" id="go">Pause</button>
+              <button type="button" id="rst" class="sec">Reset</button>
+              <button type="button" id="odd" class="sec">Add an odd nut</button>
+              <button type="button" id="snd" class="sec" aria-pressed="true">Sound: on</button>
+              <label class="spd">Speed <input type="range" id="spd" min="0.5" max="3" step="0.1" value="1" aria-label="Belt speed"><output id="spdo">1.0×</output></label>
+            </div>
+
+            <div class="scroll">
+              <canvas id="c" role="img" aria-label="Animated top view of the grading line: hopper, feed belt, IR sensor, camera, weigh belt with load cell and HX711, Raspberry Pi 5 controller, sort belt with encoder and three push gates, and bins A, B, C and Review"></canvas>
+            </div>
+            <p class="hint">The odd nut is big (10.8 cm) but light (380 g), so it lands in Review. Click any button once to enable the water-drop sound.</p>
+
+            <!-- Live 10-Step Pipeline Indicator -->
+            <div class="live-steps-strip" id="liveStepsStrip" aria-label="Live coconut stage indicator">
+              <span class="ls-chip" data-step="hopper">1. Hopper</span>
+              <span class="ls-chip" data-step="feed">2. Feed Belt</span>
+              <span class="ls-chip" data-step="ir">3. IR Sensor</span>
+              <span class="ls-chip" data-step="camera">4. Camera Size</span>
+              <span class="ls-chip" data-step="loadcell">5. Load Cell + HX711</span>
+              <span class="ls-chip" data-step="pi">6–7. Raspberry Pi 5 Decide</span>
+              <span class="ls-chip" data-step="encoder">8. Encoder Track</span>
+              <span class="ls-chip" data-step="gate">9. Push Gate</span>
+              <span class="ls-chip" data-step="db">10. Slip Updated</span>
+            </div>
+          </div>
+
+          <!-- Manual Coconut Input Controls -->
+          <div class="card manual-input-card">
+            <div class="card-header-row">
+              <h2>Test &amp; Submit a Custom Coconut</h2>
+              <span class="pill-emerald">Deterministic Rules</span>
+            </div>
+            <p class="card-intro">Enter coconut size and weight to feed a specific coconut through the grading line without hardware.</p>
+            <form id="manualNutForm" class="manual-form-grid">
+              <div class="form-group-inline">
+                <label for="manualSize">Coconut Size (cm)</label>
+                <input type="number" id="manualSize" min="7.0" max="14.0" step="0.1" value="10.5" required>
+                <span class="helper-chip" id="manualSizeHint">Large (≥ 10.0 cm)</span>
+              </div>
+              <div class="form-group-inline">
+                <label for="manualWeight">Coconut Weight (g)</label>
+                <input type="number" id="manualWeight" min="250" max="850" step="5" value="610" required>
+                <span class="helper-chip" id="manualWeightHint">Heavy (≥ 550 g)</span>
+              </div>
+              <div class="manual-submit-wrap">
+                <button type="submit" class="btn-orange" id="btnFeedCustomNut">Feed Coconut to Line</button>
+              </div>
+            </form>
+            <div class="preset-row">
+              <span class="mut-sm">Quick test presets:</span>
+              <button type="button" class="btn-chip" data-size="10.8" data-weight="620">Grade A (10.8 cm, 620 g)</button>
+              <button type="button" class="btn-chip" data-size="9.4" data-weight="495">Grade B (9.4 cm, 495 g)</button>
+              <button type="button" class="btn-chip" data-size="8.4" data-weight="390">Grade C (8.4 cm, 390 g)</button>
+              <button type="button" class="btn-chip" data-size="10.8" data-weight="380">Review Mismatch (10.8 cm, 380 g)</button>
+            </div>
+          </div>
+
+          <!-- Grading Cutoffs (Preserved from original simulation) -->
+          <div class="card">
+            <h2>Grading Cutoffs (Calibrated Thresholds)</h2>
+            <div class="sl">
+              <label>Grade A: weight from <output id="who">550</output> g<input type="range" id="wh" min="450" max="700" step="5" value="550"></label>
+              <label>Grade C: weight below <output id="wlo">450</output> g<input type="range" id="wl" min="330" max="560" step="5" value="450"></label>
+              <label>Large size from <output id="dlo">10.0</output> cm<input type="range" id="dl" min="9" max="12" step="0.1" value="10"></label>
+              <label>Medium size from <output id="dmo">9.0</output> cm<input type="range" id="dm" min="8" max="11" step="0.1" value="9"></label>
+            </div>
+            <p class="mut-sm" style="margin:6px 0 0;">Weight sets the grade. Size verifies the weight grade. If size and weight are two steps apart, the nut goes to Review.</p>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR TELEMETRY -->
+        <div class="sim-right">
+          <div class="card">
+            <h2 id="simSlipHeading">Farmer’s Slip (Live)</h2>
+            <table>
+              <thead><tr><th>Grade</th><th class="n">Nuts</th><th class="n">Weight (kg)</th><th class="n">Average (g)</th></tr></thead>
+              <tbody id="slip"></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h2>Latest Nut Telemetry</h2>
+            <div class="kv"><span>Nut</span><b id="r_id">–</b></div>
+            <div class="kv"><span>Camera: width</span><b id="r_wd">–</b></div>
+            <div class="kv"><span>Camera: height</span><b id="r_d">–</b></div>
+            <div class="kv"><span>Weight on weigh belt</span><b id="r_w">–</b></div>
+            <div class="kv"><span>Size class</span><b id="r_sc">–</b></div>
+            <div class="kv"><span>Weight class</span><b id="r_wc">–</b></div>
+            <div class="kv"><span>Grade</span><b id="r_g">–</b></div>
+            <p id="why">Waiting for the first nut.</p>
+          </div>
+
+          <div class="card">
+            <h2>Recent Nuts</h2>
+            <table>
+              <thead><tr><th>No.</th><th class="n">Size (cm)</th><th class="n">Weight (g)</th><th>Grade</th></tr></thead>
+              <tbody id="log"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SYSTEM ARCHITECTURE & HARDWARE COMPONENTS -->
+      <section class="card arch-section">
+        <div class="card-header-row">
+          <h2>System Architecture &amp; Process Flow</h2>
+          <span class="pill-forest">Central Controller: Raspberry Pi 5</span>
+        </div>
+        <div class="flow-chain" aria-label="Physical grading line flow">
+          <span>COCONUTS</span> → <span>HOPPER</span> → <span>FEED BELT</span> → <span>SIZE GATE</span> → <span>WEIGH BELT</span> → <span>SORT BELT</span> → <span>COLLECTION BINS</span>
+        </div>
+
+        <div class="arch-two-col">
+          <div>
+            <h3>Hardware Components (13 Modules)</h3>
+            <ul class="hw-grid">
+              <li>Hopper</li>
+              <li>Conveyor feed belt</li>
+              <li>IR sensor</li>
+              <li>Camera for size measurement</li>
+              <li>Load cell</li>
+              <li>HX711 amplifier</li>
+              <li>Encoder</li>
+              <li><strong>Raspberry Pi 5 controller</strong></li>
+              <li>Three push gates</li>
+              <li>Grade A collection bin</li>
+              <li>Grade B collection bin</li>
+              <li>Grade C collection bin</li>
+              <li>Review bin</li>
+            </ul>
+          </div>
+          <div>
+            <h3>10-Step Grading Process</h3>
+            <ol class="process-steps">
+              <li>Coconuts enter through the hopper.</li>
+              <li>The feed belt moves coconuts individually.</li>
+              <li>IR sensor detects the presence of each coconut.</li>
+              <li>Camera captures and measures coconut size.</li>
+              <li>Load cell measures its weight through HX711.</li>
+              <li>Raspberry Pi 5 processes the sensor and camera data.</li>
+              <li>The grading algorithm assigns a grade.</li>
+              <li>Encoder tracks the conveyor position.</li>
+              <li>The corresponding push gate diverts the coconut.</li>
+              <li>The system updates the grading database and farmer report.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- COCONUT GRADING RULES & REVIEW MATRIX -->
+      <section class="card rules-section">
+        <div class="card-header-row">
+          <h2>Coconut Grading Rules &amp; Review Matrix</h2>
+          <span class="pill-orange">Weight Leads · Size Verifies</span>
+        </div>
+        <div class="arch-two-col">
+          <div>
+            <h3>Predefined Grading Rules</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Grade</th><th>Weight</th><th>Size condition</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="pill g0">A</span></td><td>550 g and above</td><td>Large or Medium</td></tr>
+                  <tr><td><span class="pill g1">B</span></td><td>450–549 g</td><td>Any size</td></tr>
+                  <tr><td><span class="pill g2">C</span></td><td>Below 450 g</td><td>Medium or Small</td></tr>
+                  <tr><td><span class="pill g3">Review</span></td><td>Any weight</td><td>Size and weight mismatch</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3>Size vs. Weight Review Matrix</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Weight category</th><th>Large</th><th>Medium</th><th>Small</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Heavy</strong></td><td><span class="pill g0">A</span></td><td><span class="pill g0">A</span></td><td><span class="pill g3">Review</span></td></tr>
+                  <tr><td><strong>Medium</strong></td><td><span class="pill g1">B</span></td><td><span class="pill g1">B</span></td><td><span class="pill g1">B</span></td></tr>
+                  <tr><td><strong>Light</strong></td><td><span class="pill g3">Review</span></td><td><span class="pill g2">C</span></td><td><span class="pill g2">C</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <ul class="rule-notes">
+          <li>Weight determines the grade.</li>
+          <li>Size is used as an additional verification condition.</li>
+          <li>Do not upgrade a coconut based only on size.</li>
+          <li>Mismatched combinations (2-step gap: Large+Light or Small+Heavy) are sent to Review.</li>
+        </ul>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         PAGE 5: GRADING RESULTS AND FARMER REPORT
+         ========================================================= -->
+    <section id="page-results" class="page" aria-labelledby="resHeading" hidden>
+      <div class="page-head-row no-print">
+        <div>
+          <div class="hero-badge">Page 5 of 5 · Verified Output &amp; Impact</div>
+          <h1 id="resHeading" class="page-title-light">Grading Results &amp; Farmer Report</h1>
+          <p class="page-sub-light">Downloadable Farmer's Grading Slip, batch records, problem analysis, and estimated collection-point impact.</p>
+        </div>
+        <div class="head-cta-group">
+          <button type="button" class="btn-outline-light" id="btnResToSim">← Back to Simulation</button>
+          <button type="button" class="btn-outline-light" id="btnResToDash">Dashboard</button>
+        </div>
+      </div>
+
+      <!-- FARMER'S GRADING SLIP -->
+      <section class="card slip-report-card" id="printableSlip">
+        <div class="slip-header">
+          <div>
+            <div class="slip-kicker">SMART COCONUT GRADING SYSTEM · OFFICIAL GRADING RECORD</div>
+            <h2 id="slipReportTitle">Farmer's Grading Slip</h2>
+          </div>
+          <div class="slip-actions no-print">
+            <button type="button" class="btn-primary" id="btnDownloadPdf">Download Farmer Slip (PDF)</button>
+            <button type="button" class="btn-emerald" id="btnExportCsv">Export Records (CSV)</button>
+            <button type="button" class="btn-secondary" id="btnPrintSlip">Print Report</button>
+          </div>
+        </div>
+
+        <!-- Batch / Slip Metadata (Editable for Seller) -->
+        <div class="slip-meta-grid" id="slipMetaGrid">
+          <div class="meta-box">
+            <label for="slipFarmerInput" id="slipNameLabel">Farmer Name</label>
+            <input type="text" id="slipFarmerInput" readonly>
+          </div>
+          <div class="meta-box">
+            <label for="slipVillageInput">Village</label>
+            <input type="text" id="slipVillageInput" placeholder="e.g., Pollachi, Coimbatore">
+          </div>
+          <div class="meta-box">
+            <label for="slipBatchInput">Batch Number</label>
+            <input type="text" id="slipBatchInput" readonly>
+          </div>
+          <div class="meta-box">
+            <label for="slipVarietyInput">Coconut Type</label>
+            <select id="slipVarietyInput">
+              <option value="Tall Variety (Mature Green)">Tall Variety (Mature Green)</option>
+              <option value="West Coast Tall">West Coast Tall</option>
+              <option value="Dwarf × Tall Hybrid">Dwarf × Tall Hybrid</option>
+              <option value="Dehusked Mature Nut">Dehusked Mature Nut</option>
+            </select>
+          </div>
+          <div class="meta-box">
+            <label for="slipDateInput">Date and Time</label>
+            <input type="text" id="slipDateInput" readonly>
+          </div>
+        </div>
+
+        <!-- Exact Slip Table -->
+        <div class="table-wrap" style="margin-top:14px;">
+          <table class="slip-table">
+            <thead>
+              <tr>
+                <th>Grade</th>
+                <th class="n">Number of Nuts</th>
+                <th class="n">Total Weight (kg)</th>
+                <th class="n">Average Weight (g)</th>
+              </tr>
+            </thead>
+            <tbody id="reportSlipBody"></tbody>
+          </table>
+        </div>
+        <p class="slip-footnote">Generated automatically from measured load-cell weight and optical camera size verification via Raspberry Pi 5.</p>
+      </section>
+
+      <!-- COMPLETE BATCH COCONUT LOG -->
+      <section class="card no-print">
+        <div class="card-header-row">
+          <h2>Detailed Coconut Grading Records</h2>
+          <div class="filter-row">
+            <label for="gradeFilter">Filter Grade:</label>
+            <select id="gradeFilter">
+              <option value="all">All Grades</option>
+              <option value="0">Grade A</option>
+              <option value="1">Grade B</option>
+              <option value="2">Grade C</option>
+              <option value="3">Review</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Nut ID</th><th class="n">Size (cm)</th><th>Size Class</th><th class="n">Weight (g)</th><th>Weight Class</th><th>Grade</th><th>Decision Reason</th></tr>
+            </thead>
+            <tbody id="fullRecordsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PROBLEM IDENTIFIED & IMPACT / COST -->
+      <div class="report-two-col no-print">
+        <!-- SECTION 9: PROBLEM IDENTIFIED -->
+        <section class="card">
+          <div class="card-header-row">
+            <h2>Problem Identified</h2>
+            <span class="pill-orange">Field Reality</span>
+          </div>
+          <ol class="problem-points">
+            <li>Farmers grade and count coconuts manually.</li>
+            <li>Middlemen and village traders determine the selling rate.</li>
+            <li>There is no reliable record or proof of the coconut grade.</li>
+          </ol>
+
+          <div class="sub-box-grid">
+            <div class="sub-box">
+              <h3>How it is done today</h3>
+              <ul>
+                <li>Hand grading and counting.</li>
+                <li>Buyer decides the grade and rate.</li>
+                <li>Price per tonne or per nut at a stated weight.</li>
+              </ul>
+            </div>
+            <div class="sub-box">
+              <h3>What is missing</h3>
+              <ul>
+                <li>No measured weight for each nut.</li>
+                <li>No record the farmer can show.</li>
+                <li>Lack of an affordable grading and recording system at the collection point.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="stat-callout">
+            <strong>Tamil Nadu Context (Coconut Development Board, India):</strong>
+            Tamil Nadu is among India’s top coconut-producing states, accounting for roughly 25–30% of national output (~6,092 million nuts annually per Coconut Development Board data), making transparent collection-point grading vital for small and medium growers.
+          </div>
+        </section>
+
+        <!-- SECTION 10: IMPACT AND ESTIMATED COST -->
+        <section class="card">
+          <div class="card-header-row">
+            <h2>Impact &amp; Estimated Cost</h2>
+            <span class="pill-emerald">Illustrative Model</span>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-label">Income Protected Formula</div>
+            <div class="formula-eq">Income Protected = Nuts per Harvest × Rate Gap per Nut × Share of Nuts Wrongly Graded</div>
+          </div>
+
+          <div class="example-box">
+            <div class="example-badge">Illustrative Assumptions — Not Guaranteed Savings</div>
+            <p><strong>Example:</strong> 1,000 nuts × ₹3 rate gap × 10% wrongly graded = <strong>₹300 per harvest</strong>.</p>
+            <p>At approximately 8 harvests per year: <strong>₹2,400 estimated annual income protected per farmer</strong>.</p>
+          </div>
+
+          <!-- Interactive What-If Calculator -->
+          <div class="calc-grid">
+            <label>Nuts / Harvest <input type="number" id="calcNuts" min="100" step="100" value="1000"></label>
+            <label>Rate Gap (₹/nut) <input type="number" id="calcGap" min="0.5" step="0.5" value="3"></label>
+            <label>Wrongly Graded (%) <input type="number" id="calcPct" min="1" max="100" step="1" value="10"></label>
+            <label>Harvests / Year <input type="number" id="calcHarv" min="1" max="24" step="1" value="8"></label>
+          </div>
+          <div class="calc-output" id="calcOutput">Per harvest: <strong>₹300</strong> · Annual (illustrative): <strong>₹2,400</strong></div>
+
+          <div class="cost-box">
+            <div class="cost-head">
+              <strong>Prototype Cost Estimate: ₹28,000–₹44,000</strong>
+              <span class="cost-note">(Rough prototype estimate, not a supplier quotation)</span>
+            </div>
+            <ul>
+              <li>Placement at farmer groups or collection points.</li>
+              <li>Payment per batch or per kg graded.</li>
+              <li>Farmers receive grading slips.</li>
+              <li>Groups maintain grading records.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div>Smart Coconut Grading System · Raspberry Pi 5 Automated Weighing &amp; Optical Size Verification</div>
+    <div class="footer-note">Simulation runs locally in your browser without hardware. Full Aadhaar numbers are never stored or exposed.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
